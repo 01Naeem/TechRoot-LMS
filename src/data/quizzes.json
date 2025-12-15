@@ -1,0 +1,27 @@
+[
+  {
+    "question": "What does HTML stand for?",
+    "options": [
+      "Hyper Text Markup Language",
+      "High Text Machine Language",
+      "Hyperlinks Text Mark Language",
+      "Home Tool Markup Language"
+    ],
+    "correctAnswer": 0
+  },
+  {
+    "question": "Which JavaScript method is used to render content in React?",
+    "options": ["render()", "display()", "show()", "mount()"],
+    "correctAnswer": 0
+  },
+  {
+    "question": "Which hook is used to manage state in React?",
+    "options": ["useEffect", "useContext", "useState", "useRef"],
+    "correctAnswer": 2
+  },
+  {
+    "question": "What is the default port of a React app?",
+    "options": ["3000", "8080", "5000", "4200"],
+    "correctAnswer": 0
+  }
+]

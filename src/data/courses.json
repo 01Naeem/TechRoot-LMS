@@ -1,0 +1,179 @@
+[
+    {
+        "id": "fullstack-mern-python",
+        "title": "Full Stack Development (MERN & Python)",
+        "description": "Become a job-ready full stack developer by mastering MERN Stack and Python, APIs, databases, authentication, and deployment.",
+        "level": "Beginner to Advanced",
+        "duration": "6 Months",
+        "progress": 35,
+        "lessons": [
+            "Introduction to Web Development",
+            "HTML, CSS & JavaScript Basics",
+            "Advanced JavaScript & ES6",
+            "React Fundamentals",
+            "State Management & Hooks",
+            "Backend with Node & Express",
+            "MongoDB & Database Design",
+            "Python Backend Basics",
+            "Authentication & Security",
+            "Project Deployment"
+        ]
+    },
+    {
+        "id": "javascript-frontend",
+        "title": "JavaScript & Frontend Engineering",
+        "description": "Build modern, fast, and scalable user interfaces using JavaScript, React, Tailwind CSS, and frontend best practices.",
+        "level": "Beginner to Intermediate",
+        "duration": "4 Months",
+        "progress": 50,
+        "lessons": [
+            "JavaScript Fundamentals",
+            "ES6+ Features",
+            "DOM Manipulation",
+            "Asynchronous JavaScript",
+            "React Basics",
+            "Component Design",
+            "State & Props",
+            "Frontend Performance Optimization"
+        ]
+    },
+    {
+        "id": "backend-development-apis",
+        "title": "Backend Development & APIs",
+        "description": "Design secure and scalable backend systems using Node.js, Express, REST APIs, authentication, and database integration.",
+        "level": "Intermediate",
+        "duration": "4 Months",
+        "progress": 25,
+        "lessons": [
+            "Backend Fundamentals",
+            "Node.js Basics",
+            "Express Framework",
+            "REST API Design",
+            "Authentication & Authorization",
+            "Database Integration",
+            "API Security",
+            "Backend Deployment"
+        ]
+    },
+    {
+        "id": "data-structures-algorithms",
+        "title": "Data Structures & Algorithms",
+        "description": "Strengthen problem-solving skills with data structures, algorithms, and coding interview preparation using C++ and JavaScript.",
+        "level": "Beginner to Advanced",
+        "duration": "5 Months",
+        "progress": 60,
+        "lessons": [
+            "Introduction to DSA",
+            "Arrays & Strings",
+            "Recursion & Backtracking",
+            "Linked Lists",
+            "Stacks & Queues",
+            "Trees & Graphs",
+            "Sorting & Searching",
+            "Dynamic Programming",
+            "Interview Practice"
+        ]
+    },
+    {
+        "id": "ai-generative",
+        "title": "AI & Generative AI",
+        "description": "Learn AI fundamentals, prompt engineering, and generative AI tools to build intelligent, future-ready applications.",
+        "level": "Beginner",
+        "duration": "3 Months",
+        "progress": 20,
+        "lessons": [
+            "Introduction to AI",
+            "Machine Learning Basics",
+            "Neural Networks Overview",
+            "Prompt Engineering",
+            "Working with LLMs",
+            "AI Tools & APIs",
+            "Real-world AI Use Cases",
+            "Mini Project"
+        ]
+    },
+    {
+        "id": "data-analytics",
+        "title": "Data Analytics",
+        "description": "Analyze and visualize data using Excel, SQL, Python, and BI tools to make data-driven business decisions.",
+        "level": "Beginner",
+        "duration": "3 Months",
+        "progress": 45,
+        "lessons": [
+            "Introduction to Data Analytics",
+            "Excel for Data Analysis",
+            "SQL Fundamentals",
+            "Data Cleaning Techniques",
+            "Python for Data Analysis",
+            "Data Visualization",
+            "Business Insights & Reporting"
+        ]
+    },
+    {
+        "id": "data-science-machine-learning",
+        "title": "Data Science & Machine Learning",
+        "description": "Master data science workflows, machine learning algorithms, and real-world projects using Python and popular libraries.",
+        "level": "Intermediate",
+        "duration": "6 Months",
+        "progress": 30,
+        "lessons": [
+            "Data Science Overview",
+            "Python for Data Science",
+            "Statistics & Probability",
+            "Machine Learning Algorithms",
+            "Model Evaluation",
+            "Feature Engineering",
+            "Real-world Projects"
+        ]
+    },
+    {
+        "id": "cloud-devops",
+        "title": "Cloud Computing & DevOps",
+        "description": "Learn cloud fundamentals, deployment, CI/CD pipelines, Docker, and DevOps practices for scalable applications.",
+        "level": "Intermediate",
+        "duration": "4 Months",
+        "progress": 15,
+        "lessons": [
+            "Cloud Fundamentals",
+            "AWS / Azure Basics",
+            "Linux & Networking",
+            "Docker & Containers",
+            "CI/CD Pipelines",
+            "DevOps Tools",
+            "Cloud Deployment"
+        ]
+    },
+    {
+        "id": "cyber-security",
+        "title": "Cyber Security Fundamentals",
+        "description": "Understand security concepts, common vulnerabilities, ethical hacking basics, and best practices for secure systems.",
+        "level": "Beginner",
+        "duration": "3 Months",
+        "progress": 10,
+        "lessons": [
+            "Introduction to Cyber Security",
+            "Network Security Basics",
+            "Common Vulnerabilities",
+            "Web Application Security",
+            "Ethical Hacking Overview",
+            "Security Best Practices"
+        ]
+    },
+    {
+        "id": "digital-marketing",
+        "title": "Digital Marketing & Growth",
+        "description": "Learn SEO, social media marketing, performance ads, analytics, and digital strategies to grow online presence.",
+        "level": "Beginner",
+        "duration": "3 Months",
+        "progress": 55,
+        "lessons": [
+            "Digital Marketing Fundamentals",
+            "SEO Basics",
+            "Social Media Marketing",
+            "Performance Advertising",
+            "Google Analytics",
+            "Growth Strategies",
+            "Campaign Optimization"
+        ]
+    }
+]

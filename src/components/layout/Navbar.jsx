@@ -1,0 +1,159 @@
+import { Link } from "react-router-dom";
+import { useState } from "react";
+import { HiMenu, HiX } from "react-icons/hi";
+import Logo from "../../assets/TECHROOT-LOGO-HZ.png";
+import Button from "../common/Button";
+import { useNavigate } from "react-router-dom";
+import { FaRegUserCircle } from "react-icons/fa";
+import ProfileCard from "../profile/ProfileCard";
+export default function Navbar() {
+  const [open, setOpen] = useState(false);
+
+  const navLinks = [
+    { name: "Dashboard", path: "/dashboard" },
+    { name: "Courses", path: "/courses" },
+    { name: "My Learning", path: "/my-courses" },
+    { name: "Progress", path: "/progress" },
+  ];
+
+   const [profileView, setProfileView] = useState(false);
+
+  const navigate = useNavigate();
+
+  const loggedUser = JSON.parse(localStorage.getItem("loggedInUser"));
+  
+  return (
+    <header className="relative w-full bg-white shadow px-10 z-50">
+      
+      {/* ================= TOP BAR ================= */}
+      <div className="flex items-center justify-between h-16">
+        {/* Logo */}
+
+        <Link to="/">
+          <img src={Logo} alt="TechRoot LMS" className="h-10" />
+        </Link>
+
+        {/* ================= DESKTOP NAV ================= */}
+        <div className="relative hidden lg:flex items-center mx-5 gap-7">
+          {navLinks.map((link) => (
+            <Link
+              key={link.path}
+              to={link.path}
+              className="text-gray-800 hover:text-sky-600 transition"
+            >
+              {link.name}
+            </Link>
+          ))}
+          {loggedUser ? (
+            ""
+          ) : (
+            <Button
+              variant="success_light"
+              onClick={() => {
+                setOpen(false);
+                navigate("/login");
+              }}
+            >
+              Login
+            </Button>
+          )}
+          {loggedUser ? (
+            <button className="cursor-pointer" onClick={() => (setProfileView(!profileView))}>
+              <FaRegUserCircle
+                className="text-3xl"
+              />
+            </button>
+          ) : (
+            <Button
+              variant="primary_light"
+              onClick={() => navigate("/registration")}
+            >
+              Sign Up
+            </Button>
+          )}
+          
+        </div>
+
+        {/* ================= HAMBURGER (MOBILE) ================= */}
+        <button
+          className="lg:hidden text-3xl text-gray-800 cursor-pointer"
+          onClick={() => setOpen((prev) => !prev)}
+        >
+          {open ? <HiX /> : <HiMenu />}
+        </button>
+        
+      </div>
+
+      {/* ================= MOBILE MENU ================= */}
+      <div
+        className={`
+          lg:hidden absolute top-full left-0 pl-4 pr-4 w-full z-50
+          bg-white shadow-xl
+          transition-all duration-300 ease-out
+          ${
+            open
+              ? "opacity-100 translate-y-0"
+              : "opacity-0 -translate-y-4 pointer-events-none"
+          }
+        `}
+      >
+        <div className="flex flex-col gap-4 px-6 py-6">
+          {navLinks.map((link) => (
+            <Link
+              key={link.path}
+              to={link.path}
+              onClick={() => setOpen(false)}
+              className="text-gray-800 hover:text-sky-600 transition"
+            >
+              {link.name}
+            </Link>
+          ))}
+
+          <div className="flex gap-3 pt-3">
+            {loggedUser ? (
+              <button className="cursor-pointer" onClick={() => (setProfileView(!profileView))}>
+                <FaRegUserCircle
+                  className="text-3xl "
+                />
+              </button>
+            ) : (
+              <Button
+                variant="success_light"
+                className="w-full"
+                onClick={() => {
+                  setOpen(false);
+                  navigate("/login");
+                }}
+              >
+                Login
+              </Button>
+            )}
+            {loggedUser ? (
+              ""
+            ) : (
+              <Button
+                variant="primary_light"
+                className="w-full"
+                onClick={() => {
+                  setOpen(false);
+                  navigate("/registration");
+                }}
+              >
+                Sign Up
+              </Button>
+            )}
+          </div>
+        </div>
+      </div>
+
+      {/* ================= OVERLAY ================= */}
+      {open && (
+        <div
+          className="fixed inset-0 bg-black/30 z-40 lg:hidden"
+          onClick={() => setOpen(false)}
+        />
+      )}
+      {profileView ? <ProfileCard /> : ""}
+    </header>
+  );
+}
