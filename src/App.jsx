@@ -8,6 +8,7 @@ import Courses from "./pages/Courses";
 import Dashboard from "./pages/Dashboard";
 import QuizPage from "./pages/QuizPage";
 import CourseDetails from "./pages/CourseDetails";
+import VideoLesson from "./pages/VideoLesson";
 
 const App = () => {
   return (
@@ -21,6 +22,7 @@ const App = () => {
           <Route path=":courseId" element={<CourseDetails />} />
           <Route path="dashboard" element={<Dashboard />} />
           <Route path="quizzes" element={<QuizPage />} />
+          <Route path=":courseId/:lessonId" element={<VideoLesson />} />
         </Route>
       </Routes>
     </>

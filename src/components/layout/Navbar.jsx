@@ -16,15 +16,14 @@ export default function Navbar() {
     { name: "Progress", path: "/progress" },
   ];
 
-   const [profileView, setProfileView] = useState(false);
+  const [profileView, setProfileView] = useState(false);
 
   const navigate = useNavigate();
 
   const loggedUser = JSON.parse(localStorage.getItem("loggedInUser"));
-  
+
   return (
     <header className="relative w-full bg-white shadow px-10 z-50">
-      
       {/* ================= TOP BAR ================= */}
       <div className="flex items-center justify-between h-16">
         {/* Logo */}
@@ -58,10 +57,11 @@ export default function Navbar() {
             </Button>
           )}
           {loggedUser ? (
-            <button className="cursor-pointer" onClick={() => (setProfileView(!profileView))}>
-              <FaRegUserCircle
-                className="text-3xl"
-              />
+            <button
+              className="cursor-pointer"
+              onClick={() => setProfileView(!profileView)}
+            >
+              <FaRegUserCircle className="text-3xl" />
             </button>
           ) : (
             <Button
@@ -71,7 +71,6 @@ export default function Navbar() {
               Sign Up
             </Button>
           )}
-          
         </div>
 
         {/* ================= HAMBURGER (MOBILE) ================= */}
@@ -81,7 +80,6 @@ export default function Navbar() {
         >
           {open ? <HiX /> : <HiMenu />}
         </button>
-        
       </div>
 
       {/* ================= MOBILE MENU ================= */}
@@ -111,10 +109,11 @@ export default function Navbar() {
 
           <div className="flex gap-3 pt-3">
             {loggedUser ? (
-              <button className="cursor-pointer" onClick={() => (setProfileView(!profileView))}>
-                <FaRegUserCircle
-                  className="text-3xl "
-                />
+              <button
+                className="cursor-pointer"
+                onClick={() => setProfileView(!profileView)}
+              >
+                <FaRegUserCircle className="text-3xl " />
               </button>
             ) : (
               <Button
@@ -150,10 +149,23 @@ export default function Navbar() {
       {open && (
         <div
           className="fixed inset-0 bg-black/30 z-40 lg:hidden"
-          onClick={() => setOpen(false)}
+          onClick={() => {
+            setOpen(false);
+          }}
         />
       )}
-      {profileView ? <ProfileCard /> : ""}
+      {profileView && (
+        <>
+          {/* 🔹 Overlay for profile */}
+          <div
+            className="fixed inset-0 z-40"
+            onClick={() => setProfileView(false)}
+          />
+
+          {/* 🔹 Profile Card */}
+          <ProfileCard onClose={() => setProfileView(false)} />
+        </>
+      )}
     </header>
   );
 }

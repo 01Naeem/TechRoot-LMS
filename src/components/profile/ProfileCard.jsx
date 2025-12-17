@@ -1,15 +1,28 @@
 import React from "react";
 import { useNavigate } from "react-router-dom";
 
-const ProfileCard = () => {
+const ProfileCard = ({ onClose }) => {
   const navigate = useNavigate();
   const user = JSON.parse(localStorage.getItem("loggedInUser"));
 
-  if (!user) return null; // don’t show if not logged in
+  if (!user) return null;
 
   return (
-    <div className="absolute top-17 right-14 bg-white z-500 shadow rounded-lg p-4 w-64">
-
+    <div
+      className="
+        absolute
+        top-20
+        left-4 md:left-6
+        lg:left-auto lg:right-14
+        bg-white
+        z-50
+        shadow-lg
+        rounded-lg
+        p-6
+        pt-8
+        w-64
+      "
+    >
       <p className="font-semibold text-gray-900">
         {user.firstName} {user.lastName}
       </p>
@@ -24,7 +37,10 @@ const ProfileCard = () => {
 
       <div className="flex justify-between mt-4">
         <button
-          onClick={() => navigate("/dashboard")}
+          onClick={() => {
+            navigate("/dashboard");
+            onClose();
+          }}
           className="text-sky-600 text-sm hover:underline"
         >
           Go To Dashboard
@@ -33,6 +49,7 @@ const ProfileCard = () => {
         <button
           onClick={() => {
             localStorage.removeItem("loggedInUser");
+            onClose();
             navigate("/login");
           }}
           className="text-red-500 text-sm hover:underline"

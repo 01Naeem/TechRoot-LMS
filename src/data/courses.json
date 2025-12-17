@@ -1,8 +1,8 @@
 [
     {
-        "id": "fullstack-mern-python",
-        "title": "Full Stack Development (MERN & Python)",
-        "description": "Become a job-ready full stack developer by mastering MERN Stack and Python, APIs, databases, authentication, and deployment.",
+        "id": "fullstack-mern",
+        "title": "Full Stack Development (MERN)",
+        "description": "Become a job-ready full stack developer by mastering MongoDB, Express, React, and Node.js, including APIs, authentication, and deployment.",
         "level": "Beginner to Advanced",
         "duration": "6 Months",
         "progress": 35,
@@ -14,9 +14,27 @@
             "State Management & Hooks",
             "Backend with Node & Express",
             "MongoDB & Database Design",
-            "Python Backend Basics",
             "Authentication & Security",
             "Project Deployment"
+        ]
+    },
+    {
+        "id": "fullstack-python",
+        "title": "Full Stack Development (Python)",
+        "description": "Learn full stack development using Python with Django/Flask, REST APIs, databases, authentication, and deployment of real-world applications.",
+        "level": "Beginner to Advanced",
+        "duration": "6 Months",
+        "progress": 20,
+        "lessons": [
+            "Introduction to Web Development",
+            "HTML, CSS & JavaScript Basics",
+            "Python Fundamentals",
+            "Django / Flask Basics",
+            "REST API Development",
+            "Database Integration",
+            "Authentication & Authorization",
+            "Deployment & Hosting",
+            "Capstone Project"
         ]
     },
     {

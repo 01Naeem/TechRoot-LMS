@@ -6,10 +6,10 @@ import { Link } from "react-router-dom";
 /* ================= COURSE CATEGORIES DATA ================= */
 const courseCategories = [
   {
-    id: "fullstack-mern-python",
+    id: "fullstack-mern",
     title: "Full Stack Development",
     description:
-      "Become a job-ready full stack developer by mastering MERN Stack and Python, APIs, databases, authentication, and deployment.",
+      "Become a job-ready full stack developer by mastering MERN Stack, APIs, databases, authentication, and deployment.",
   },
   {
     id: "javascript-frontend",
@@ -82,7 +82,7 @@ const CoursesSection = () => {
 
                   <Link to={`/${course.id}`}>
                     <span className="mt-3 text-indigo-500 inline-flex items-center cursor-pointer hover:underline">
-                      Explore Courses
+                      View Course Details
                       <svg
                         fill="none"
                         stroke="currentColor"
@@ -101,7 +101,7 @@ const CoursesSection = () => {
             ))}
             <Link to="/courses">
               <Button variant="" className="md:max-w-40">
-                Explore More
+                Explore More Courses
               </Button>
             </Link>
           </div>

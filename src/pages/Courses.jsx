@@ -5,10 +5,16 @@ import { Link } from "react-router-dom";
 /* ================= COURSE CATEGORIES DATA ================= */
 const courseCategories = [
   {
-    id: "fullstack-mern-python",
-    title: "Full Stack Development (MERN & Python)",
+    id: "fullstack-mern",
+    title: "Full Stack Development (MERN)",
     description:
-      "Become a job-ready full stack developer by mastering MERN Stack and Python, APIs, databases, authentication, and deployment.",
+      "Become a job-ready full stack developer by mastering MongoDB, Express, React, and Node.js, along with APIs, authentication, and deployment.",
+  },
+  {
+    id: "fullstack-python",
+    title: "Full Stack Development (Python)",
+    description:
+      "Learn full stack development using Python with Django/Flask, REST APIs, databases, authentication, and deployment of real-world applications.",
   },
   {
     id: "javascript-frontend",
@@ -109,7 +115,7 @@ const Courses = () => {
 
               <Link to={`/${course.id}`}>
                 <span className="mt-3 text-indigo-500 inline-flex items-center cursor-pointer hover:underline">
-                  View Details
+                  View Courses Details
                   <svg
                     fill="none"
                     stroke="currentColor"
