@@ -74,7 +74,7 @@ const courseCategories = [
 
 const Courses = () => {
   return (
-    <div className="py-10">
+    <div className="py-10 px-10">
       <h2 className="text-3xl font-bold text-center mb-5 text-gray-900">
         Explore Our Learning Paths
       </h2>
@@ -84,7 +84,7 @@ const Courses = () => {
       </p>
 
       {/* ================= COURSE CATEGORIES ================= */}
-      <div className="m-auto lg:py-6 -mb-10 lg:w-2/3 lg:pl-12 text-center">
+      <div className="m-auto lg:py-4 -mb-4 lg:w-full lg:pl-4 text-center">
         {courseCategories.map((course, index) => (
           <div
             key={index}

@@ -31,13 +31,13 @@ const CoursesSection = () => {
       <h2 className="text-3xl font-bold text-center mb-5 text-gray-900">
         Explore Our Learning Paths
       </h2>
-      <p className="text-center text-gray-600 max-w-2xl mx-auto mb-16">
+      <p className="text-center text-gray-600 max-w-[82%] mx-auto mb-16">
         Industry-aligned courses designed to help you build real-world skills
         and grow your career.
       </p>
 
       <section className="text-gray-600 body-font">
-        <div className="container px-5 mx-auto flex flex-row-reverse flex-wrap">
+        <div className="container px-7 mx-auto flex flex-row-reverse flex-wrap">
           
           {/* ================= IMAGE SECTION ================= */}
           <div className="lg:w-1/2 w-full mb-10 lg:mb-0 rounded-lg overflow-hidden">

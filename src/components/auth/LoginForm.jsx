@@ -30,7 +30,7 @@ const LoginForm = () => {
   };
 
   return (
-    <div className="py-40 flex flex-col justify-center bg-black/5">
+    <div className="py-30 flex flex-col justify-center bg-black/5 p-4">
       <h2 className="w-full max-w-md mx-auto text-xl font-semibold bg-white text-center shadow-inner rounded-xl mb-4 p-3">
         Login to TechRoot
       </h2>

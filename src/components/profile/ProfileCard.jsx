@@ -1,7 +1,7 @@
 import React from "react";
 import { useNavigate } from "react-router-dom";
 
-const ProfileCard = ({ onClose }) => {
+const ProfileCard = ({ onClose, setOpen }) => {
   const navigate = useNavigate();
   const user = JSON.parse(localStorage.getItem("loggedInUser"));
 
@@ -27,9 +27,7 @@ const ProfileCard = ({ onClose }) => {
         {user.firstName} {user.lastName}
       </p>
 
-      <p className="text-sm text-gray-600 truncate">
-        {user.email}
-      </p>
+      <p className="text-sm text-gray-600 truncate">{user.email}</p>
 
       <p className="text-xs text-gray-500 mt-1 capitalize">
         Skill: {user.skillLevel || "Beginner"}
@@ -39,7 +37,8 @@ const ProfileCard = ({ onClose }) => {
         <button
           onClick={() => {
             navigate("/dashboard");
-            onClose();
+            onClose(false);
+            setOpen(false);
           }}
           className="text-sky-600 text-sm hover:underline"
         >
@@ -50,6 +49,7 @@ const ProfileCard = ({ onClose }) => {
           onClick={() => {
             localStorage.removeItem("loggedInUser");
             onClose();
+            setOpen();
             navigate("/login");
           }}
           className="text-red-500 text-sm hover:underline"

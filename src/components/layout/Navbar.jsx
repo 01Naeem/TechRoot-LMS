@@ -6,14 +6,23 @@ import Button from "../common/Button";
 import { useNavigate } from "react-router-dom";
 import { FaRegUserCircle } from "react-icons/fa";
 import ProfileCard from "../profile/ProfileCard";
+
+// Icons
+import { IoHomeOutline } from "react-icons/io5";
+import { MdOutlineDashboard } from "react-icons/md";
+import { IoBookOutline } from "react-icons/io5";
+import { SiStudyverse } from "react-icons/si";
+import { GiProgression } from "react-icons/gi";
+
 export default function Navbar() {
   const [open, setOpen] = useState(false);
 
   const navLinks = [
-    { name: "Dashboard", path: "/dashboard" },
-    { name: "Courses", path: "/courses" },
-    { name: "My Learning", path: "/my-courses" },
-    { name: "Progress", path: "/progress" },
+    { name: "Home", icon: IoHomeOutline, path: "/" },
+    { name: "Dashboard", icon: MdOutlineDashboard, path: "/dashboard" },
+    { name: "Courses", icon: IoBookOutline, path: "/courses" },
+    { name: "My Learning", icon: SiStudyverse, path: "/my-courses" },
+    { name: "Progress", icon: GiProgression, path: "/progress" },
   ];
 
   const [profileView, setProfileView] = useState(false);
@@ -34,15 +43,22 @@ export default function Navbar() {
 
         {/* ================= DESKTOP NAV ================= */}
         <div className="relative hidden lg:flex items-center mx-5 gap-7">
-          {navLinks.map((link) => (
-            <Link
-              key={link.path}
-              to={link.path}
-              className="text-gray-800 hover:text-sky-600 transition"
-            >
-              {link.name}
-            </Link>
-          ))}
+          {navLinks.map((link) => {
+            const Icon = link.icon; // 👈 important
+
+            return (
+              <Link
+                key={link.path}
+                to={link.path}
+                className="flex items-center gap-2 text-gray-800 hover:text-sky-600 transition"
+                onClick={() => setOpen(false)}
+              >
+                <Icon className="text-lg" />
+                <span>{link.name}</span>
+              </Link>
+            );
+          })}
+
           {loggedUser ? (
             ""
           ) : (
@@ -96,16 +112,21 @@ export default function Navbar() {
         `}
       >
         <div className="flex flex-col gap-4 px-6 py-6">
-          {navLinks.map((link) => (
-            <Link
-              key={link.path}
-              to={link.path}
-              onClick={() => setOpen(false)}
-              className="text-gray-800 hover:text-sky-600 transition"
-            >
-              {link.name}
-            </Link>
-          ))}
+          {navLinks.map((link) => {
+            const Icon = link.icon;
+
+            return (
+              <Link
+                key={link.path}
+                to={link.path}
+                onClick={() => setOpen(false)}
+                className="flex items-center gap-3 text-gray-800 hover:text-sky-600 transition"
+              >
+                <Icon className="text-xl" />
+                <span>{link.name}</span>
+              </Link>
+            );
+          })}
 
           <div className="flex gap-3 pt-3">
             {loggedUser ? (
@@ -113,7 +134,10 @@ export default function Navbar() {
                 className="cursor-pointer"
                 onClick={() => setProfileView(!profileView)}
               >
-                <FaRegUserCircle className="text-3xl " />
+                <div className="flex gap-2">
+                  <FaRegUserCircle className="text-2xl m-0 p-0" />
+                  <span>Profile</span>
+                </div>
               </button>
             ) : (
               <Button
@@ -163,7 +187,10 @@ export default function Navbar() {
           />
 
           {/* 🔹 Profile Card */}
-          <ProfileCard onClose={() => setProfileView(false)} />
+          <ProfileCard
+            setOpen={setOpen}
+            onClose={() => setProfileView(false)}
+          />
         </>
       )}
     </header>
