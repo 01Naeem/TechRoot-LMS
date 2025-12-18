@@ -1,5 +1,5 @@
 import { useForm } from "react-hook-form";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 
 const SignupForm = () => {
   const {
@@ -12,19 +12,22 @@ const SignupForm = () => {
 
   const password = watch("password");
 
+  const navigate = useNavigate();
+
   const onSubmit = (data) => {
     const users = JSON.parse(localStorage.getItem("users")) || [];
     users.push(data);
     localStorage.setItem("users", JSON.stringify(users));
     alert(`${data.firstName} ${data.lastName} you are registerd successfully!`);
     console.log("Saved users:", users);
+    navigate("/login")
     setTimeout(() => {
       reset();
     }, 1000);
   };
 
   return (
-    <div className="min-h-screen flex flex-col justify-center bg-black/5">
+    <div className="min-h-[80vh] flex flex-col justify-center bg-black/5">
       <h2 className="w-full max-w-2xl mx-auto text-xl font-semibold bg-white text-center shadow-inner rounded-xl mb-4 p-3">
         Create Account
       </h2>
