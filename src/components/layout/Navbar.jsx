@@ -32,7 +32,7 @@ export default function Navbar() {
   const loggedUser = JSON.parse(localStorage.getItem("loggedInUser"));
 
   return (
-    <header className="relative w-full bg-white shadow px-10 z-50">
+    <header className="relative w-full bg-white shadow px-4 sm:px-10 z-50">
       {/* ================= TOP BAR ================= */}
       <div className="flex items-center justify-between h-16">
         {/* Logo */}
@@ -44,8 +44,7 @@ export default function Navbar() {
         {/* ================= DESKTOP NAV ================= */}
         <div className="relative hidden lg:flex items-center mx-5 gap-7">
           {navLinks.map((link) => {
-            const Icon = link.icon; // 👈 important
-
+            const Icon = link.icon;
             return (
               <Link
                 key={link.path}
